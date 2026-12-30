@@ -1,0 +1,198 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+
+:root {
+  /* Brand palette — initial working values */
+  --color-ink: #11110f;
+  --color-paper: #f3f0e9;
+  --color-gold: #b69a64;
+  --color-gold-muted: #8e774e;
+  --color-white: #ffffff;
+  --color-muted: #77756f;
+
+  /* Typography */
+  --font-body: 'Manrope Variable', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+
+  /* Layout */
+  --container-width: 1440px;
+  --page-gutter: clamp(24px, 6vw, 100px);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* Typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  --heading-sm: clamp(2rem, 3vw, 3rem);
+  --heading-md: clamp(2.75rem, 5vw, 5rem);
+  --heading-lg: clamp(3.5rem, 7vw, 7.5rem);
+  --heading-xl: clamp(4rem, 10vw, 10rem);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Section spacing */
+  --section-space: clamp(5rem, 11vw, 11rem);
+
+  /* Content widths */
+  --content-narrow: 760px;
+  --content-medium: 1100px;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: var(--color-paper);
+  background: var(--color-gold-muted);
+}
+
+/* Layout utilities */
+.container {
+  width: min(calc(100% - var(--page-gutter) * 2), var(--container-width));
+  margin-inline: auto;
+}
+
+.display-text {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 24px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --page-gutter: 40px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 24px;
+    --section-space: 5rem;
+  }
+}
+
+/* Lenis smooth scrolling */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

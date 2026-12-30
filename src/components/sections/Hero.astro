@@ -1,0 +1,312 @@
+---
+---
+
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-stage">
+    <!-- Architectural video -->
+    <div class="hero-visual" aria-hidden="true">
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/images/hero-architecture-poster.webp"
+      >
+        <source src="/videos/uzuri-architecture.webm" type="video/webm" />
+        <source src="/videos/uzuri-architecture.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Contrast and atmosphere -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+
+    <!-- Main message -->
+    <div class="hero-content">
+      <h1 class="hero-title" id="hero-title">
+        <span class="title-line">
+          <span>Refining perception.</span>
+        </span>
+
+        <span class="title-line title-accent">
+          <span>Defining identity.</span>
+        </span>
+      </h1>
+
+      <p class="hero-description">
+        Uzuri Advisory accompagne les entreprises et les marques ambitieuses à construire une image
+        forte, cohérente et mémorable.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    color: var(--color-paper);
+    background: var(--color-ink);
+  }
+
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--color-ink);
+  }
+
+  /* VIDEO */
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    transform: scale(1.06);
+    will-change: transform;
+  }
+
+  /* ATMOSPHERE */
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(17 17 15 / 88%) 0%,
+        rgb(17 17 15 / 70%) 27%,
+        rgb(17 17 15 / 30%) 60%,
+        rgb(17 17 15 / 12%) 100%
+      ),
+      linear-gradient(0deg, rgb(17 17 15 / 70%) 0%, rgb(17 17 15 / 22%) 35%, transparent 75%),
+      linear-gradient(180deg, rgb(17 17 15 / 30%) 0%, transparent 30%);
+    pointer-events: none;
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+
+  /* EDITORIAL TYPOGRAPHY */
+
+  .hero-content {
+    position: absolute;
+    left: var(--page-gutter);
+    bottom: clamp(105px, 15vh, 165px);
+    width: min(88%, 1180px);
+    z-index: 2;
+  }
+
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 8.7vw, 9.5rem);
+    font-weight: 400;
+    line-height: 0.91;
+    letter-spacing: -0.045em;
+  }
+
+  .title-line {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 0.08em 0.12em 0;
+  }
+
+  .title-line > span {
+    display: block;
+  }
+
+  .title-accent {
+    color: var(--color-gold);
+    font-style: italic;
+  }
+
+  /* SUPPORTING COPY */
+
+  .hero-description {
+    max-width: 490px;
+    margin: clamp(28px, 4vh, 42px) 0 0;
+    color: rgb(243 240 233 / 82%);
+    font-family: var(--font-body);
+    font-size: clamp(0.82rem, 1vw, 0.95rem);
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.005em;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1024px) {
+    .hero-content {
+      width: 90%;
+      bottom: 14vh;
+    }
+
+    .hero-title {
+      font-size: clamp(5rem, 10vw, 8rem);
+    }
+
+    .hero-overlay {
+      background:
+        linear-gradient(90deg, rgb(17 17 15 / 83%), rgb(17 17 15 / 43%) 75%),
+        linear-gradient(0deg, rgb(17 17 15 / 72%), transparent 75%);
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 768px) {
+    .hero-stage {
+      min-height: 720px;
+      height: 100svh;
+    }
+
+    .hero-video {
+      object-position: 58% center;
+    }
+
+    .hero-overlay {
+      background:
+        linear-gradient(90deg, rgb(17 17 15 / 72%), rgb(17 17 15 / 38%)),
+        linear-gradient(
+          0deg,
+          rgb(17 17 15 / 88%) 0%,
+          rgb(17 17 15 / 45%) 60%,
+          rgb(17 17 15 / 18%) 100%
+        );
+    }
+
+    .hero-content {
+      left: var(--page-gutter);
+      bottom: clamp(105px, 17vh, 155px);
+      width: calc(100% - var(--page-gutter) * 2);
+    }
+
+    .hero-title {
+      font-size: clamp(4.1rem, 14vw, 6.8rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+    }
+
+    .title-line {
+      padding-bottom: 0.1em;
+    }
+
+    .hero-description {
+      max-width: 380px;
+      margin-top: 30px;
+      font-size: 0.8rem;
+      line-height: 1.85;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .hero-title {
+      font-size: 13.6vw;
+    }
+
+    .hero-description {
+      font-size: 0.76rem;
+    }
+  }
+
+  @media (max-height: 700px) and (min-width: 769px) {
+    .hero-content {
+      bottom: 11vh;
+    }
+
+    .hero-title {
+      font-size: clamp(5rem, 7vw, 7.5rem);
+    }
+
+    .hero-description {
+      margin-top: 25px;
+    }
+  }
+
+  /* ACCESSIBILITY */
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const hero = document.querySelector('.hero');
+
+  if (hero) {
+    const video = hero.querySelector<HTMLVideoElement>('.hero-video');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      video?.pause();
+    } else {
+      const context = gsap.context(() => {
+        const intro = gsap.timeline({
+          defaults: {
+            ease: 'power4.out',
+          },
+        });
+
+        intro
+          .to('.hero-video', {
+            scale: 1,
+            duration: 2.8,
+            ease: 'power2.out',
+          })
+          .from(
+            '.title-line > span',
+            {
+              yPercent: 110,
+              duration: 1.25,
+              stagger: 0.2,
+            },
+            0.35
+          )
+          .from(
+            '.hero-description',
+            {
+              opacity: 0,
+              y: 22,
+              duration: 1,
+              ease: 'power3.out',
+            },
+            1.15
+          );
+      }, hero);
+
+      window.addEventListener('pagehide', () => context.revert(), { once: true });
+    }
+  }
+</script>

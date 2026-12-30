@@ -1,5 +1,6 @@
 # build output
 dist/
+.output/
 
 # generated types
 .astro/
@@ -15,10 +16,25 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# deployment artifacts
+.vercel/
+.netlify/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# OS-specific files
 .DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# jetbrains setting folder
+# editor / IDE settings
 .idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
