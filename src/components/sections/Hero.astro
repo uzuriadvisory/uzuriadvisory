@@ -3,7 +3,6 @@
 
 <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="hero-stage">
-    <!-- Architectural video -->
     <div class="hero-visual" aria-hidden="true">
       <video
         class="hero-video"
@@ -19,17 +18,14 @@
       </video>
     </div>
 
-    <!-- Contrast and atmosphere -->
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-grain" aria-hidden="true"></div>
 
-    <!-- Main message -->
     <div class="hero-content">
       <h1 class="hero-title" id="hero-title">
         <span class="title-line">
           <span>Refining perception.</span>
         </span>
-
         <span class="title-line title-accent">
           <span>Defining identity.</span>
         </span>
@@ -78,6 +74,7 @@
     object-fit: cover;
     object-position: center 48%;
     transform: scale(1.06);
+    filter: sepia(10%) saturate(92%) brightness(1.12) contrast(0.94);
     will-change: transform;
   }
 
@@ -90,13 +87,13 @@
     background:
       linear-gradient(
         90deg,
-        rgb(17 17 15 / 88%) 0%,
-        rgb(17 17 15 / 70%) 27%,
-        rgb(17 17 15 / 30%) 60%,
-        rgb(17 17 15 / 12%) 100%
+        rgb(39 32 27 / 52%) 0%,
+        rgb(39 32 27 / 36%) 35%,
+        rgb(39 32 27 / 12%) 70%,
+        rgb(39 32 27 / 8%) 100%
       ),
-      linear-gradient(0deg, rgb(17 17 15 / 70%) 0%, rgb(17 17 15 / 22%) 35%, transparent 75%),
-      linear-gradient(180deg, rgb(17 17 15 / 30%) 0%, transparent 30%);
+      linear-gradient(0deg, rgb(39 32 27 / 35%) 0%, transparent 60%),
+      linear-gradient(180deg, rgb(39 32 27 / 12%) 0%, transparent 35%);
     pointer-events: none;
   }
 
@@ -105,18 +102,18 @@
     inset: -50%;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.055;
+    opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
   }
 
-  /* EDITORIAL TYPOGRAPHY */
+  /* TYPOGRAPHY */
 
   .hero-content {
     position: absolute;
+    z-index: 2;
     left: var(--page-gutter);
     bottom: clamp(105px, 15vh, 165px);
     width: min(88%, 1180px);
-    z-index: 2;
   }
 
   .hero-title {
@@ -144,7 +141,7 @@
   }
 
   .title-accent {
-    color: var(--color-gold);
+    color: #c6aa78;
     font-style: italic;
   }
 
@@ -153,7 +150,7 @@
   .hero-description {
     max-width: 490px;
     margin: clamp(28px, 4vh, 42px) 0 0;
-    color: rgb(243 240 233 / 82%);
+    color: rgb(243 240 233 / 90%);
     font-family: var(--font-body);
     font-size: clamp(0.82rem, 1vw, 0.95rem);
     font-weight: 400;
@@ -175,8 +172,8 @@
 
     .hero-overlay {
       background:
-        linear-gradient(90deg, rgb(17 17 15 / 83%), rgb(17 17 15 / 43%) 75%),
-        linear-gradient(0deg, rgb(17 17 15 / 72%), transparent 75%);
+        linear-gradient(90deg, rgb(39 32 27 / 48%), rgb(39 32 27 / 20%)),
+        linear-gradient(0deg, rgb(39 32 27 / 42%), transparent 75%);
     }
   }
 
@@ -194,13 +191,8 @@
 
     .hero-overlay {
       background:
-        linear-gradient(90deg, rgb(17 17 15 / 72%), rgb(17 17 15 / 38%)),
-        linear-gradient(
-          0deg,
-          rgb(17 17 15 / 88%) 0%,
-          rgb(17 17 15 / 45%) 60%,
-          rgb(17 17 15 / 18%) 100%
-        );
+        linear-gradient(90deg, rgb(39 32 27 / 48%), rgb(39 32 27 / 24%)),
+        linear-gradient(0deg, rgb(39 32 27 / 55%) 0%, transparent 75%);
     }
 
     .hero-content {

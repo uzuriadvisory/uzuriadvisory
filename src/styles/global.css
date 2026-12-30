@@ -10,6 +10,20 @@
   --color-gold-muted: #8e774e;
   --color-white: #ffffff;
   --color-muted: #77756f;
+  /* Extended visual system */
+  --color-canvas: #f3f0e9;
+  --color-surface: #ebe7de;
+  --color-surface-raised: #e3ded3;
+
+  --color-ink-soft: #24221e;
+  --color-ink-muted: #625f57;
+
+  --color-border: rgb(17 17 15 / 12%);
+  --color-border-strong: rgb(17 17 15 / 22%);
+
+  --color-gold-light: #c8b38b;
+  --color-bronze: #796343;
+  --color-gold-glow: rgb(182 154 100 / 18%);
 
   /* Typography */
   --font-body: 'Manrope Variable', sans-serif;
