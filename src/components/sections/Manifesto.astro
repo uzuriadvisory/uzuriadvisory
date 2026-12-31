@@ -1,0 +1,247 @@
+<section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+  <div class="manifesto-inner">
+    <div class="manifesto-opening">
+      <h2 id="manifesto-title">Nous croyons qu’une marque ne se résume pas à ce qu’elle montre.</h2>
+
+      <p>
+        Elle se construit aussi dans ce qu’elle inspire, dans ce qu’elle incarne et dans la
+        perception qu’elle laisse.
+      </p>
+    </div>
+
+    <div class="manifesto-statement">
+      <p class="statement-main">
+        Nous croyons que l’image n’est jamais anodine. Elle façonne les perceptions, influence les
+        décisions et construit la réputation.
+      </p>
+
+      <p class="statement-emphasis">
+        Une entreprise doit être perçue à la hauteur de ce qu’elle ambitionne d’être.
+      </p>
+    </div>
+
+    <div class="manifesto-ending">
+      <p>
+        Parce qu’une identité forte ne s’improvise pas. Elle se pense, se construit et s’incarne.
+      </p>
+
+      <div class="manifesto-signature">
+        <span>UZURI.</span>
+        <small>Refining Perception, Redefining Identity.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+    padding: 300px var(--page-gutter) 86px;
+    color: #29251f;
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgb(234 228 217 / 85%) 180px,
+      #eae4d9 300px
+    );
+  }
+
+  .manifesto-inner {
+    width: min(100%, 1240px);
+    margin: 0 auto;
+  }
+
+  .manifesto-opening {
+    display: grid;
+    grid-template-columns: 1.05fr 0.65fr;
+    align-items: end;
+    gap: clamp(40px, 9vw, 130px);
+  }
+
+  .manifesto-opening h2 {
+    max-width: 740px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 5.6vw, 6rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .manifesto-opening > p {
+    max-width: 390px;
+    margin: 0 0 8px;
+    color: #71695d;
+    font-size: 0.94rem;
+    line-height: 1.9;
+  }
+
+  .manifesto-statement {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: clamp(40px, 8vw, 110px);
+    margin-top: clamp(55px, 7vw, 90px);
+    padding-top: 30px;
+    border-top: 1px solid rgb(113 105 93 / 26%);
+  }
+
+  .statement-main {
+    max-width: 470px;
+    margin: 0;
+    color: #71695d;
+    font-size: 0.94rem;
+    line-height: 1.9;
+  }
+
+  .statement-emphasis {
+    max-width: 700px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .manifesto-ending {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 50px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(113 105 93 / 26%);
+  }
+
+  .manifesto-ending > p {
+    max-width: 470px;
+    margin: 0;
+    color: #71695d;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .manifesto-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .manifesto-signature span {
+    color: #9a8058;
+    font-family: var(--font-display);
+    font-size: clamp(3.3rem, 4.5vw, 4.8rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+  }
+
+  .manifesto-signature small {
+    color: #71695d;
+    font-family: var(--font-body);
+    font-size: 0.63rem;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 760px) {
+    .manifesto {
+      padding: 240px var(--page-gutter) 64px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0,
+        rgb(234 228 217 / 88%) 150px,
+        #eae4d9 240px
+      );
+    }
+
+    .manifesto-opening {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .manifesto-opening h2 {
+      font-size: clamp(3.1rem, 11vw, 4.5rem);
+    }
+
+    .manifesto-opening > p {
+      max-width: 440px;
+      font-size: 0.87rem;
+    }
+
+    .manifesto-statement {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 40px;
+      padding-top: 24px;
+    }
+
+    .statement-emphasis {
+      font-size: clamp(2.4rem, 9vw, 3.5rem);
+    }
+
+    .manifesto-ending {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 26px;
+      margin-top: 34px;
+    }
+
+    .manifesto-signature {
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .manifesto-opening,
+    .manifesto-statement,
+    .manifesto-ending {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .manifesto.is-visible .manifesto-opening,
+    .manifesto.is-visible .manifesto-statement,
+    .manifesto.is-visible .manifesto-ending {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .manifesto.is-visible .manifesto-statement {
+      transition-delay: 120ms;
+    }
+
+    .manifesto.is-visible .manifesto-ending {
+      transition-delay: 220ms;
+    }
+  }
+</style>
+
+<script>
+  const manifesto = document.querySelector('.manifesto');
+
+  if (manifesto) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      manifesto.classList.add('is-visible');
+    } else {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            manifesto.classList.add('is-visible');
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.12 }
+      );
+
+      observer.observe(manifesto);
+    }
+  }
+</script>
