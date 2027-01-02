@@ -8,7 +8,7 @@
         loop
         playsinline
         preload="metadata"
-        poster="/images/hero-architecture-poster.webp"
+        poster="/images/hero-architecture-poster.jpg"
       >
         <source src="/videos/uzuri-architecture.webm" type="video/webm" />
         <source src="/videos/uzuri-architecture.mp4" type="video/mp4" />
@@ -18,20 +18,38 @@
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-grain" aria-hidden="true"></div>
 
-    <div class="hero-content">
-      <h1 class="hero-title" id="hero-title">
-        <span class="title-line">
-          <span>Refining perception.</span>
-        </span>
-        <span class="title-line title-accent">
-          <span>Defining identity.</span>
-        </span>
-      </h1>
+    <div class="hero-composition">
+      <div class="hero-content">
+        <h1 class="hero-title" id="hero-title">
+          <span class="title-line">
+            <span>Refining perception.</span>
+          </span>
+          <span class="title-line title-accent">
+            <span>Defining identity.</span>
+          </span>
+        </h1>
 
-      <p class="hero-description">
-        Uzuri Advisory accompagne les entreprises et les marques ambitieuses à construire une image
-        forte, cohérente et mémorable.
-      </p>
+        <p class="hero-description">
+          Uzuri Advisory accompagne les entreprises et les marques ambitieuses à construire une
+          image forte, cohérente et mémorable.
+        </p>
+
+        <div class="hero-actions">
+          <a class="hero-cta" href="#contact">
+            <span>Engager la conversation</span>
+            <span class="hero-cta-icon" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="hero-link" href="#manifesto">
+            <span class="hero-link-label">Découvrir le manifeste</span>
+            <span class="hero-link-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-chrome">
+        <span class="hero-chrome-meta">Conseil en marque &amp; communication</span>
+      </div>
     </div>
   </div>
 </section>
@@ -47,9 +65,12 @@
 
   .hero-stage {
     position: relative;
+    display: grid;
+    align-content: center;
     width: 100%;
     height: 100svh;
     min-height: 680px;
+    padding: 0 var(--page-gutter) clamp(0px, calc(25svh - 170px), 72px);
     overflow: visible;
     isolation: isolate;
     background: transparent;
@@ -57,7 +78,7 @@
 
   .hero-visual {
     position: absolute;
-    inset: 0 0 -300px;
+    inset: 0 0 calc(var(--hero-bleed) * -1);
     z-index: -3;
     overflow: hidden;
   }
@@ -76,19 +97,19 @@
 
   .hero-overlay {
     position: absolute;
-    inset: 0 0 -300px;
+    inset: 0 0 calc(var(--hero-bleed) * -1);
     z-index: -2;
     pointer-events: none;
     background:
       linear-gradient(
         90deg,
-        rgb(39 32 27 / 53%) 0%,
-        rgb(39 32 27 / 36%) 38%,
-        rgb(39 32 27 / 13%) 75%,
-        rgb(39 32 27 / 10%) 100%
+        rgb(39 32 27 / 58%) 0%,
+        rgb(39 32 27 / 40%) 38%,
+        rgb(39 32 27 / 15%) 75%,
+        rgb(39 32 27 / 12%) 100%
       ),
-      linear-gradient(0deg, rgb(39 32 27 / 28%) 0%, transparent 55%),
-      linear-gradient(180deg, rgb(20 18 15 / 15%) 0%, transparent 35%);
+      linear-gradient(0deg, rgb(39 32 27 / 35%) 0%, transparent 60%),
+      linear-gradient(180deg, rgb(20 18 15 / 18%) 0%, transparent 40%);
   }
 
   .hero-grain {
@@ -106,25 +127,29 @@
     position: absolute;
     z-index: 1;
     right: 0;
-    bottom: -300px;
+    bottom: calc(var(--hero-bleed) * -1);
     left: 0;
-    height: 480px;
+    height: calc(var(--hero-bleed) + var(--hero-fade));
     pointer-events: none;
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      rgb(234 228 217 / 8%) 24%,
-      rgb(234 228 217 / 55%) 68%,
-      #eae4d9 100%
+      rgb(234 228 217 / 10%) 20%,
+      rgb(234 228 217 / 45%) 50%,
+      rgb(234 228 217 / 82%) 80%,
+      #eae4d9 98%
     );
   }
 
-  .hero-content {
-    position: absolute;
+  .hero-composition {
+    position: relative;
     z-index: 2;
-    left: var(--page-gutter);
-    bottom: clamp(65px, 10vh, 110px);
-    width: min(90%, 1180px);
+    width: 100%;
+  }
+
+  .hero-content {
+    position: relative;
+    width: min(100%, 1100px);
   }
 
   .hero-title {
@@ -133,9 +158,9 @@
     align-items: flex-start;
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(4.5rem, 7.5vw, 8.2rem);
+    font-size: clamp(5rem, calc(5rem + 1.2vw), 7.5rem);
     font-weight: 400;
-    line-height: 0.94;
+    line-height: 0.92;
     letter-spacing: -0.045em;
   }
 
@@ -157,34 +182,159 @@
   }
 
   .hero-description {
-    max-width: 490px;
-    margin: 25px 0 0;
+    max-width: 520px;
+    margin: 28px 0 0;
     color: rgb(243 240 233 / 92%);
     font-family: var(--font-body);
-    font-size: clamp(0.82rem, 1vw, 0.95rem);
-    line-height: 1.85;
+    font-size: clamp(0.85rem, 1.05vw, 1rem);
+    line-height: 1.9;
+    letter-spacing: 0.01em;
   }
 
-  @media (max-width: 1024px) {
-    .hero-content {
-      bottom: 9vh;
-      width: 90%;
-    }
+  .hero-chrome {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 22px;
+    color: var(--color-paper);
+    text-shadow: 0 1px 14px rgb(20 16 12 / 45%);
+  }
 
-    .hero-title {
-      font-size: clamp(4.5rem, 9vw, 7.2rem);
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 30px;
+    margin-top: 34px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 56px;
+    padding: 0 8px 0 26px;
+    border-radius: 999px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background 350ms var(--ease-editorial),
+      transform 350ms var(--ease-editorial);
+  }
+
+  .hero-cta-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgb(17 17 15 / 12%);
+    font-size: 1.05rem;
+    line-height: 1;
+    transition:
+      transform 400ms var(--ease-editorial),
+      background 300ms var(--ease-editorial);
+  }
+
+  .hero-cta:hover {
+    background: #d9b477;
+  }
+
+  .hero-cta:hover .hero-cta-icon {
+    transform: translate(2px, -2px);
+    background: rgb(17 17 15 / 18%);
+  }
+
+  .hero-cta:active {
+    transform: scale(0.98);
+  }
+
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: rgb(243 240 233 / 86%);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 300ms var(--ease-editorial);
+  }
+
+  .hero-link-label {
+    position: relative;
+    padding-bottom: 5px;
+  }
+
+  .hero-link-label::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: rgb(243 240 233 / 32%);
+    transform-origin: left center;
+    transition:
+      background 300ms var(--ease-editorial),
+      transform 400ms var(--ease-editorial);
+  }
+
+  .hero-link-arrow {
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: transform 400ms var(--ease-editorial);
+  }
+
+  .hero-link:hover {
+    color: var(--color-gold);
+  }
+
+  .hero-link:hover .hero-link-label::after {
+    background: var(--color-gold);
+  }
+
+  .hero-link:hover .hero-link-arrow {
+    transform: translateY(3px);
+  }
+
+  .hero-cta:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 4px;
+  }
+
+  .hero-link:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 5px;
+  }
+
+  .hero-chrome-meta {
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(243 240 233 / 64%);
+  }
+
+  @media (max-width: 900px) {
+    .hero-chrome {
+      display: none;
     }
   }
 
   @media (max-width: 768px) {
     .hero-stage {
-      min-height: 720px;
+      min-height: 600px;
       height: 100svh;
-    }
-
-    .hero-visual,
-    .hero-overlay {
-      bottom: -240px;
     }
 
     .hero-video {
@@ -194,55 +344,48 @@
     .hero-overlay {
       background:
         linear-gradient(90deg, rgb(39 32 27 / 48%), rgb(39 32 27 / 24%)),
-        linear-gradient(0deg, rgb(39 32 27 / 48%) 0%, transparent 75%);
-    }
-
-    .hero-stage::after {
-      bottom: -240px;
-      height: 400px;
-    }
-
-    .hero-content {
-      top: clamp(155px, 20vh, 190px);
-      bottom: auto;
-      left: var(--page-gutter);
-      width: calc(100% - var(--page-gutter) * 2);
+        linear-gradient(0deg, rgb(39 32 27 / 56%) 0%, transparent 78%);
     }
 
     .hero-title {
-      font-size: clamp(3.7rem, 12.5vw, 6rem);
-      line-height: 0.98;
+      font-size: clamp(2.3rem, 11.5vw, 5.5rem);
+      line-height: 1;
     }
 
     .hero-description {
       max-width: 380px;
       margin-top: 22px;
-      font-size: 0.8rem;
-      line-height: 1.8;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      column-gap: 24px;
+      row-gap: 8px;
+      margin-top: 28px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
   }
 
   @media (max-width: 390px) {
-    .hero-content {
-      top: 155px;
+    .hero-cta {
+      min-height: 52px;
+      gap: 12px;
+      padding: 0 6px 0 20px;
+      font-size: 0.66rem;
+      letter-spacing: 0.07em;
     }
 
-    .hero-title {
-      font-size: 12.5vw;
-    }
-
-    .hero-description {
-      font-size: 0.76rem;
-    }
-  }
-
-  @media (max-height: 700px) and (min-width: 769px) {
-    .hero-content {
-      bottom: 7vh;
-    }
-
-    .hero-title {
-      font-size: clamp(4.2rem, 6.5vw, 6.5rem);
+    .hero-cta-icon {
+      width: 36px;
+      height: 36px;
     }
   }
 
@@ -255,6 +398,9 @@
 
 <script>
   import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
 
   const hero = document.querySelector('.hero');
 
@@ -273,28 +419,67 @@
         intro
           .to('.hero-video', {
             scale: 1,
-            duration: 2.8,
+            duration: 3.2,
             ease: 'power2.out',
           })
           .from(
             '.title-line > span',
             {
               yPercent: 110,
-              duration: 1.25,
-              stagger: 0.2,
+              duration: 1.4,
+              stagger: 0.25,
             },
-            0.35
+            0.4
           )
           .from(
             '.hero-description',
             {
               opacity: 0,
-              y: 22,
+              y: 24,
+              duration: 1.1,
+              ease: 'power3.out',
+            },
+            1.35
+          )
+          .from(
+            '.hero-actions',
+            {
+              opacity: 0,
+              y: 20,
               duration: 1,
               ease: 'power3.out',
             },
-            1.15
+            1.5
+          )
+          .from(
+            '.hero-chrome',
+            {
+              opacity: 0,
+              y: 16,
+              duration: 1,
+              ease: 'power3.out',
+            },
+            1.75
           );
+
+        gsap.to('.hero-content', {
+          yPercent: -16,
+          opacity: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+        });
+
+        gsap.to('.hero-chrome', {
+          opacity: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: '32% top', scrub: true },
+        });
+
+        gsap.to('.hero-video', {
+          yPercent: 7,
+          ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+        });
       }, hero);
 
       window.addEventListener('pagehide', () => context.revert(), { once: true });

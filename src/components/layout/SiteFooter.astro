@@ -1,206 +1,426 @@
 ---
 const currentYear = new Date().getFullYear();
 
-const footerLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Our approach', href: '#approach' },
-  { label: 'Contact', href: '#contact' },
+const footerColumns = [
+  {
+    id: 'explorer',
+    title: 'Explorer',
+    links: [
+      { label: 'Accueil', href: '#home' },
+      { label: 'Manifeste', href: '#manifesto' },
+      { label: 'Le cabinet', href: '#about' },
+      { label: 'Approche', href: '#approach' },
+    ],
+  },
+  {
+    id: 'expertises',
+    title: 'Expertises',
+    links: [
+      { label: 'Stratégie de marque', href: '#services' },
+      { label: 'Identité & image', href: '#services' },
+      { label: 'Communication', href: '#services' },
+      { label: 'Conseil', href: '#services' },
+    ],
+  },
 ];
 ---
 
-<footer class="site-footer">
-  <div class="footer-inner container">
-    <div class="footer-top">
-      <div class="footer-intro">
-        <span class="eyebrow">A conversation starts here</span>
+<footer class="site-footer" id="contact">
+  <div class="footer-panel">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="#top">
+            <img
+              src="/images/Uzuri_logo.png"
+              alt="Uzuri Advisory"
+              width="1389"
+              height="535"
+              loading="lazy"
+            />
+          </a>
 
-        <h2 class="footer-heading display-text">
-          Let's shape
-          <br />
-          <span>what comes next.</span>
-        </h2>
+          <p class="footer-tagline">
+            Refining perception.<br />
+            <span>Defining identity.</span>
+          </p>
 
-        <a class="footer-contact" href="#contact">
-          Start a conversation
-          <span aria-hidden="true">↗</span>
+          <p class="footer-note">Cabinet de conseil en marque et communication.</p>
+        </div>
+
+        {
+          footerColumns.map((column) => (
+            <nav class="footer-col" aria-labelledby={`footer-${column.id}`}>
+              <h2 class="footer-col-title" id={`footer-${column.id}`}>
+                {column.title}
+              </h2>
+              <ul class="footer-links">
+                {column.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+
+        <div class="footer-col footer-col--contact">
+          <h2 class="footer-col-title" id="footer-contact">Contact</h2>
+          <p class="footer-contact-copy">
+            Un projet, une ambition ?<br />
+            Engageons la conversation.
+          </p>
+          <a class="footer-contact-link" href="#contact">
+            <span>Engager la conversation</span>
+            <span class="footer-contact-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-legal">
+          <p>© {currentYear} Uzuri Advisory. Tous droits réservés.</p>
+          <p>Conseil en marque &amp; communication.</p>
+        </div>
+
+        <a class="footer-top-link" href="#top" aria-label="Retour en haut">
+          <span class="footer-top-label">Retour en haut</span>
+          <span class="footer-top-icon" aria-hidden="true">↑</span>
         </a>
       </div>
 
-      <div class="footer-navigation">
-        <span class="eyebrow">Explore</span>
-
-        <nav aria-label="Footer navigation">
-          {footerLinks.map((link) => (
-            <a href={link.href}>{link.label}</a>
-          ))}
-        </nav>
+      <div class="footer-wordmark" aria-hidden="true">
+        <span class="footer-wordmark-text">UZURI</span>
       </div>
-
-      <div class="footer-brand">
-        <a href="/" aria-label="Uzuri Advisory home">
-          <span class="brand-name">UZURI</span>
-          <span class="brand-description">ADVISORY</span>
-        </a>
-
-        <p>
-          Refining perception.
-          <br />
-          Defining identity.
-        </p>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© {currentYear} Uzuri Advisory. All rights reserved.</span>
-
-      <span>Strategic communications & advisory.</span>
-
-      <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    padding-top: clamp(80px, 12vw, 160px);
+    position: relative;
+    z-index: 3;
+    background: var(--color-paper-warm);
+  }
+
+  .footer-panel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: clamp(28px, 2.8vw, 42px) clamp(28px, 2.8vw, 42px) 0 0;
     color: var(--color-paper);
-    background: var(--color-ink);
+    background:
+      radial-gradient(ellipse 85% 58% at 50% 108%, rgb(182 154 100 / 10%) 0%, transparent 62%),
+      linear-gradient(180deg, #1d1813 0%, #13100c 46%, #0c0a08 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 8%),
+      0 0 0 1px rgb(17 17 15 / 6%);
   }
 
   .footer-inner {
+    width: min(calc(100% - var(--page-gutter) * 2), 1240px);
     margin-inline: auto;
+    padding: clamp(52px, 6vw, 88px) 0 0;
+    container-type: inline-size;
   }
 
   .footer-top {
     display: grid;
-    grid-template-columns: 1.6fr 0.7fr 0.7fr;
-    gap: 64px;
-    padding-bottom: 100px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(20px, 2.4vw, 36px);
+    row-gap: clamp(40px, 5vw, 64px);
+    padding-bottom: clamp(48px, 6vw, 84px);
   }
 
-  .footer-heading {
-    margin: 32px 0;
-    font-size: clamp(3.5rem, 7vw, 7rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+  .footer-brand {
+    grid-column: span 5;
   }
 
-  .footer-heading span {
+  .footer-col {
+    grid-column: span 2;
+  }
+
+  .footer-col--contact {
+    grid-column: span 3;
+  }
+
+  .footer-logo {
+    display: inline-block;
+    width: clamp(132px, 12vw, 168px);
+  }
+
+  .footer-logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .footer-tagline {
+    margin: clamp(22px, 2.4vw, 32px) 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--color-paper);
+  }
+
+  .footer-tagline span {
     color: var(--color-gold);
     font-style: italic;
   }
 
-  .footer-contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 24px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-gold);
+  .footer-note {
+    margin: 16px 0 0;
+    max-width: 30ch;
+    color: rgb(243 240 233 / 52%);
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+
+  .footer-col-title {
+    margin: 0 0 22px;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.6vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
     color: var(--color-paper);
-    font-size: 0.85rem;
   }
 
-  .footer-contact span {
-    color: var(--color-gold);
-    transition: transform 250ms var(--ease-editorial);
-  }
-
-  .footer-contact:hover span {
-    transform: translate(4px, -4px);
-  }
-
-  .footer-navigation,
-  .footer-brand {
-    padding-top: 8px;
-  }
-
-  .footer-navigation nav {
+  .footer-links {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
-    margin-top: 32px;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .footer-navigation nav a {
-    color: rgb(243 240 233 / 72%);
+  .footer-links a {
+    color: rgb(243 240 233 / 64%);
     font-size: 0.85rem;
-    transition: color 250ms var(--ease-editorial);
+    line-height: 1.45;
+    transition: color 300ms var(--ease-editorial);
   }
 
-  .footer-navigation nav a:hover {
+  .footer-links a:hover {
     color: var(--color-gold);
   }
 
-  .footer-brand > a {
+  .footer-col--contact {
+    padding-top: 0;
+  }
+
+  .footer-contact-copy {
+    margin: 0 0 22px;
+    color: rgb(243 240 233 / 58%);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .footer-contact-link {
     display: inline-flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgb(182 154 100 / 55%);
+    color: var(--color-paper);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      color 300ms var(--ease-editorial),
+      border-color 300ms var(--ease-editorial);
+  }
+
+  .footer-contact-arrow {
     color: var(--color-gold);
+    font-size: 0.95rem;
     line-height: 1;
+    transition: transform 400ms var(--ease-editorial);
   }
 
-  .brand-name {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.13em;
+  .footer-contact-link:hover {
+    color: var(--color-gold);
+    border-color: var(--color-gold);
   }
 
-  .brand-description {
-    margin-top: 6px;
-    font-size: 0.58rem;
-    letter-spacing: 0.34em;
+  .footer-contact-link:hover .footer-contact-arrow {
+    transform: translate(3px, -3px);
   }
 
-  .footer-brand p {
-    margin-top: 32px;
-    color: rgb(243 240 233 / 60%);
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    line-height: 1.3;
-  }
-
-  .footer-bottom {
+  .footer-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    min-height: 90px;
-    border-top: 1px solid rgb(255 255 255 / 16%);
-    color: rgb(243 240 233 / 55%);
-    font-size: 0.7rem;
+    padding-block: clamp(22px, 2.8vw, 34px);
+    border-top: 1px solid rgb(243 240 233 / 12%);
   }
 
-  .footer-bottom a {
+  .footer-legal p {
+    margin: 0;
+    color: rgb(243 240 233 / 48%);
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  .footer-legal p:first-child {
+    color: rgb(243 240 233 / 74%);
+  }
+
+  .footer-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+    color: rgb(243 240 233 / 62%);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 300ms var(--ease-editorial);
+  }
+
+  .footer-top-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgb(182 154 100 / 38%);
+    border-radius: 50%;
     color: var(--color-gold);
+    font-size: 1rem;
+    transition:
+      background 300ms var(--ease-editorial),
+      border-color 300ms var(--ease-editorial),
+      color 300ms var(--ease-editorial);
   }
 
-  @media (max-width: 900px) {
-    .footer-top {
-      grid-template-columns: 1fr 1fr;
-    }
+  .footer-top-link:hover {
+    color: var(--color-paper);
+  }
 
-    .footer-intro {
+  .footer-top-link:hover .footer-top-icon {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .footer-contact-link:focus-visible,
+  .footer-top-link:focus-visible,
+  .footer-links a:focus-visible,
+  .footer-logo:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 5px;
+  }
+
+  .footer-wordmark {
+    margin-top: clamp(36px, 5vw, 68px);
+    height: 0.66em;
+    overflow: hidden;
+    font-size: clamp(6rem, 40vw, 41rem);
+    font-size: 46.4cqw;
+  }
+
+  .footer-wordmark-text {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: rgb(243 240 233 / 12%);
+  }
+
+  @media (max-width: 1024px) {
+    .footer-brand {
       grid-column: 1 / -1;
     }
+
+    .footer-col,
+    .footer-col--contact {
+      grid-column: span 4;
+    }
+
+    .footer-note {
+      max-width: 40ch;
+    }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     .footer-top {
-      grid-template-columns: 1fr;
-      gap: 56px;
-      padding-bottom: 64px;
+      column-gap: 18px;
+      row-gap: 40px;
+      padding-bottom: 48px;
     }
 
-    .footer-intro {
-      grid-column: auto;
+    .footer-col {
+      grid-column: span 6;
     }
 
-    .footer-bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      padding-block: 24px;
+    .footer-col--contact {
+      grid-column: 1 / -1;
+    }
+
+    .footer-col-title {
+      margin-bottom: 18px;
+    }
+
+    .footer-meta {
+      gap: 16px;
+    }
+
+    .footer-top-label {
+      display: none;
+    }
+
+    .footer-legal p {
+      font-size: 0.72rem;
     }
   }
 </style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const footer = document.querySelector('.site-footer');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (footer && !reduceMotion) {
+    const context = gsap.context(() => {
+      gsap.from('.footer-top > *', {
+        y: 26,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        stagger: 0.08,
+        scrollTrigger: { trigger: footer, start: 'top 86%', once: true },
+      });
+
+      gsap.from('.footer-meta', {
+        y: 18,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.footer-meta', start: 'top 96%', once: true },
+      });
+
+      gsap.from('.footer-wordmark-text', {
+        yPercent: 34,
+        opacity: 0,
+        duration: 1.4,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: '.footer-wordmark', start: 'top 98%', once: true },
+      });
+    }, footer);
+
+    window.addEventListener('pagehide', () => context.revert(), { once: true });
+  }
+</script>

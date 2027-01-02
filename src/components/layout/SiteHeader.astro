@@ -7,7 +7,7 @@ const navigation = [
 ];
 ---
 
-<header class="site-header" data-site-header>
+<header class="site-header" data-site-header data-section="home" data-tone="dark">
   <div class="header-inner">
     <nav class="navigation" aria-label="Main navigation">
       <a class="brand" href="/" aria-label="Uzuri Advisory home">
@@ -70,15 +70,70 @@ const navigation = [
   const mobileNavigation = document.querySelector('[data-mobile-navigation]');
 
   if (header instanceof HTMLElement) {
+    const navigation = header.querySelector<HTMLElement>('.navigation');
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>('section[id], .manifesto, .hero, footer[id]')
+    );
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
+    const lightZones = Array.from(document.querySelectorAll<HTMLElement>('[data-header-light]'));
+
+    const getSectionId = (section: HTMLElement) => {
+      if (section.id) return section.id;
+      if (section.classList.contains('manifesto')) return 'manifesto';
+      if (section.classList.contains('hero')) return 'home';
+      return '';
+    };
+
     const updateHeader = () => {
       header.classList.toggle('is-awake', window.scrollY > 40);
+
+      const navRect = navigation?.getBoundingClientRect();
+      const probeY = navRect ? navRect.top + navRect.height / 2 : 0;
+      let activeId = 'home';
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          activeId = getSectionId(section) || activeId;
+        }
+      });
+
+      let tone = activeId === 'manifesto' ? 'light' : 'dark';
+
+      lightZones.forEach((zone) => {
+        const rect = zone.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          tone = 'light';
+        }
+      });
+
+      if (header.getAttribute('data-section') !== activeId) {
+        header.setAttribute('data-section', activeId);
+      }
+
+      if (header.getAttribute('data-tone') !== tone) {
+        header.setAttribute('data-tone', tone);
+      }
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
+      });
+    };
+
+    let updateFrame = 0;
+    const requestUpdate = () => {
+      if (updateFrame) return;
+      updateFrame = window.requestAnimationFrame(() => {
+        updateFrame = 0;
+        updateHeader();
+      });
     };
 
     updateHeader();
-
-    window.addEventListener('scroll', updateHeader, {
-      passive: true,
-    });
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('load', requestUpdate);
+    window.addEventListener('pageshow', requestUpdate);
   }
 
   if (toggle instanceof HTMLButtonElement && mobileNavigation instanceof HTMLElement) {
@@ -207,10 +262,32 @@ const navigation = [
     font-weight: 500;
     white-space: nowrap;
     transition: color 250ms ease;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .nav-link:hover {
     color: var(--color-gold);
+  }
+
+  .nav-link.is-active {
+    color: var(--color-gold);
+  }
+
+  .nav-link.is-active::after {
+    transform: scaleX(1);
   }
 
   /* Join Us */
@@ -263,6 +340,85 @@ const navigation = [
     box-shadow: 0 12px 38px rgb(0 0 0 / 17%);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
+  }
+
+  /* Section-based color themes */
+
+  .site-header[data-tone='light'] .navigation {
+    background: rgb(234 228 217 / 92%);
+    border-color: rgb(182 154 100 / 25%);
+  }
+
+  .site-header[data-tone='light'] .nav-link {
+    color: #29251f;
+  }
+
+  .site-header[data-tone='light'] .nav-link:hover,
+  .site-header[data-tone='light'] .nav-link.is-active {
+    color: var(--color-gold);
+  }
+
+  .site-header[data-tone='light'] .nav-cta {
+    background: #29251f;
+    color: var(--color-paper);
+  }
+
+  .site-header[data-tone='light'] .nav-cta:hover {
+    background: #3a352d;
+  }
+
+  .site-header[data-tone='light'] .brand img {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(8%) saturate(482%) hue-rotate(345deg) brightness(95%) contrast(88%);
+  }
+
+  @media (max-width: 900px) {
+    .site-header[data-tone='light'] .navigation,
+    .site-header[data-tone='light'].is-awake .navigation {
+      background: rgb(234 228 217 / 92%) !important;
+      border-color: rgb(182 154 100 / 25%) !important;
+      box-shadow: 0 8px 28px rgb(0 0 0 / 8%) !important;
+    }
+
+    .site-header[data-tone='light'] .menu-toggle,
+    .site-header[data-tone='light'].is-awake .menu-toggle {
+      background: rgb(234 228 217 / 92%) !important;
+      border-color: rgb(182 154 100 / 25%) !important;
+    }
+
+    .site-header[data-tone='light'] .menu-toggle span {
+      background: #29251f !important;
+    }
+
+    .site-header[data-tone='light'] .nav-cta {
+      background: #29251f !important;
+      color: var(--color-paper) !important;
+    }
+
+    .site-header[data-tone='light'] .nav-cta:hover {
+      background: #3a352d !important;
+    }
+
+    .site-header[data-tone='light'] .brand img {
+      filter: brightness(0) saturate(100%) invert(15%) sepia(8%) saturate(482%) hue-rotate(345deg) brightness(95%) contrast(88%) !important;
+    }
+
+    .site-header[data-tone='light'] .mobile-navigation {
+      background: rgb(234 228 217 / 96%) !important;
+      border-color: rgb(182 154 100 / 25%) !important;
+    }
+
+    .site-header[data-tone='light'] .mobile-navigation a {
+      color: #29251f !important;
+      border-bottom-color: rgb(113 105 93 / 15%) !important;
+    }
+
+    .site-header[data-tone='light'] .mobile-navigation a:hover {
+      color: var(--color-gold) !important;
+    }
+
+    .site-header[data-tone='light'] .mobile-link-index {
+      color: var(--color-gold) !important;
+    }
   }
 
   /* Mobile elements are hidden on desktop */

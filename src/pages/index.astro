@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Manifesto from '../components/sections/Manifesto.astro';
+import Approach from '../components/sections/Approach.astro';
 ---
 
 <Layout>
@@ -10,6 +11,7 @@ import Manifesto from '../components/sections/Manifesto.astro';
       <Hero />
       <Manifesto />
     </div>
+    <Approach />
   </main>
 </Layout>
 
@@ -22,11 +24,14 @@ import Manifesto from '../components/sections/Manifesto.astro';
   }
 
   .opening-story {
+    --hero-bleed: clamp(80px, 12svh, 132px);
+    --hero-fade: clamp(140px, 20svh, 200px);
+    --opening-gap: clamp(48px, 7svh, 80px);
     position: relative;
     isolation: isolate;
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
-    background: #eae4d9;
+    background: var(--color-paper-warm);
   }
 </style>

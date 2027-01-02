@@ -1,0 +1,906 @@
+<section class="approach" id="approach" aria-labelledby="approach-title">
+  <div class="approach-opening">
+    <h2 class="approach-title" id="approach-title">
+      <span>Notre approche</span>
+    </h2>
+
+    <div class="imperatives">
+      <p class="imperative">
+        <span class="imperative-verb">Comprendre</span>
+        <em>les enjeux.</em>
+      </p>
+      <p class="imperative">
+        <span class="imperative-verb">Définir</span>
+        <em>le positionnement.</em>
+      </p>
+      <p class="imperative">
+        <span class="imperative-verb">Façonner</span>
+        <em>la perception.</em>
+      </p>
+    </div>
+
+    <div class="triptych-axis" aria-hidden="true">
+      <span class="triptych-axis-line"></span>
+      <span class="triptych-axis-node"></span>
+      <span class="triptych-axis-node"></span>
+      <span class="triptych-axis-node"></span>
+    </div>
+  </div>
+
+  <div class="approach-body">
+    <div class="diagram" aria-hidden="true">
+      <div class="diagram-stage">
+        <span class="diagram-axis"></span>
+
+        <div class="diagram-row">
+          <span class="diagram-label">Identité</span>
+          <span class="diagram-track">
+            <span class="diagram-fill"></span>
+            <span class="diagram-node"></span>
+          </span>
+        </div>
+
+        <div class="diagram-row">
+          <span class="diagram-label">Positionnement</span>
+          <span class="diagram-track">
+            <span class="diagram-fill"></span>
+            <span class="diagram-node"></span>
+          </span>
+        </div>
+
+        <div class="diagram-row">
+          <span class="diagram-label">Perception</span>
+          <span class="diagram-track">
+            <span class="diagram-fill"></span>
+            <span class="diagram-node"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="approach-copy">
+      <p class="approach-lead">
+        Chez UZURI Advisory, nous considérons que toute stratégie d'image et de communication doit
+        reposer sur une compréhension approfondie de l'identité, des ambitions et de l'environnement
+        de chaque organisation.
+      </p>
+
+      <p>
+        Notre approche consiste à prendre du recul, à analyser les perceptions, à identifier les
+        enjeux et à révéler les leviers qui permettront à une marque de renforcer sa singularité et
+        sa valeur.
+      </p>
+
+      <p>
+        Nous privilégions une réflexion structurée, une vision cohérente et des orientations
+        stratégiques pensées pour inscrire chaque démarche dans la durée.
+      </p>
+    </div>
+  </div>
+
+  <div class="approach-interlude" data-header-light>
+    <div class="interlude-inner">
+      <p class="interlude-quote">
+        <span class="interlude-line"><span>Parce qu'une marque</span></span>
+        <span class="interlude-line"><span>ne doit pas seulement être visible.</span></span>
+        <span class="interlude-line interlude-line--accent"
+          ><span>Elle doit être identifiable,</span></span
+        >
+        <span class="interlude-line interlude-line--accent"
+          ><span>crédible et distinctive.</span></span
+        >
+      </p>
+    </div>
+  </div>
+
+  <div class="ambition">
+    <p class="ambition-statement">
+      <em>Notre ambition&nbsp;:</em> aligner l'identité, le positionnement et la perception pour
+      révéler pleinement la valeur d'une marque.
+    </p>
+
+    <div class="ambition-coda" aria-hidden="true">
+      <ul class="ambition-axis">
+        <li>identité</li>
+        <li>positionnement</li>
+        <li>perception</li>
+      </ul>
+      <span class="ambition-rule"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach {
+    --col-pad: clamp(20px, 3.4vw, 48px);
+    position: relative;
+    z-index: 2;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .approach::before,
+  .approach::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .approach::before {
+    top: 0;
+    height: clamp(130px, 15vw, 220px);
+    background: linear-gradient(180deg, var(--color-paper-warm), var(--color-paper));
+  }
+
+  .approach::after {
+    bottom: 0;
+    height: clamp(120px, 13vw, 190px);
+    background: linear-gradient(180deg, transparent, var(--color-paper-warm));
+  }
+
+  .approach-opening,
+  .approach-body,
+  .ambition {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: calc(1240px + var(--page-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .approach-opening {
+    padding-top: clamp(84px, 11vw, 160px);
+  }
+
+  /* Opening — masthead and triptych */
+
+  .approach-title {
+    margin: 0;
+    padding-bottom: 0.12em;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: clamp(2.45rem, 5.6vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-ink);
+  }
+
+  .approach-title > span {
+    display: block;
+  }
+
+  .imperatives {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(34px, 4.6vw, 62px);
+  }
+
+  .imperative {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.95rem, 3.35vw, 3.15rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+  }
+
+  .imperative + .imperative {
+    padding-left: var(--col-pad);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .imperative-verb {
+    display: block;
+  }
+
+  .imperative em {
+    display: block;
+    font-style: italic;
+    color: var(--color-gold-muted);
+  }
+
+  .triptych-axis {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    height: 9px;
+    margin-top: clamp(36px, 4.4vw, 58px);
+  }
+
+  .triptych-axis-line {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+    margin-top: -0.5px;
+    background: var(--color-gold-muted);
+    opacity: 0.55;
+    transform-origin: left center;
+  }
+
+  .triptych-axis-node {
+    position: relative;
+    justify-self: start;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-gold-muted);
+    box-shadow: 0 0 0 4px var(--color-paper);
+  }
+
+  .triptych-axis-node + .triptych-axis-node {
+    margin-left: var(--col-pad);
+  }
+
+  /* Body — alignment diagram and reading column */
+
+  .approach-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: clamp(16px, 2vw, 28px);
+    margin-top: clamp(84px, 10vw, 148px);
+  }
+
+  .diagram {
+    position: sticky;
+    top: clamp(188px, 24vh, 252px);
+    grid-column: 1 / span 4;
+    align-self: start;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .diagram-stage {
+    position: relative;
+  }
+
+  .diagram-axis {
+    position: absolute;
+    top: calc(-1 * clamp(36px, 4.2vw, 60px));
+    right: 0;
+    bottom: calc(-1 * clamp(36px, 4.2vw, 60px));
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--color-gold-muted) 16%,
+      var(--color-gold-muted) 84%,
+      transparent 100%
+    );
+    transform-origin: center top;
+  }
+
+  .diagram-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    column-gap: clamp(16px, 2vw, 26px);
+    height: clamp(52px, 5.5vw, 70px);
+  }
+
+  .diagram-label {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.55vw, 1.48rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--color-ink-soft);
+    white-space: nowrap;
+  }
+
+  .diagram-track {
+    position: relative;
+    display: block;
+    height: 12px;
+  }
+
+  .diagram-track::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--color-border-strong);
+  }
+
+  .diagram-fill {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--color-gold-muted);
+    transform-origin: left center;
+  }
+
+  .diagram-node {
+    position: absolute;
+    top: 50%;
+    right: -5px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: var(--color-gold-muted);
+    box-shadow: 0 0 0 5px var(--color-paper);
+  }
+
+  .approach-copy {
+    grid-column: 6 / span 7;
+  }
+
+  .approach-lead {
+    margin: 0 0 clamp(24px, 2.7vw, 36px);
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.35vw, 2.15rem);
+    font-weight: 400;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    text-wrap: pretty;
+  }
+
+  .approach-copy p:not(.approach-lead) {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--color-ink-muted);
+    font-size: clamp(1rem, 1.12vw, 1.06rem);
+    line-height: 1.82;
+    text-wrap: pretty;
+  }
+
+  .approach-copy p:not(.approach-lead) + p {
+    margin-top: 1.45em;
+  }
+
+  /* Interlude — midnight quote */
+
+  .approach-interlude {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(84px, 11vw, 152px);
+    padding-block: clamp(88px, 12vw, 172px);
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 62% 95% at 84% 8%, rgb(182 154 100 / 14%) 0%, transparent 62%),
+      linear-gradient(158deg, #101b28 0%, #0a131d 48%, #060b12 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(243 240 233 / 7%),
+      inset 0 -1px 0 rgb(0 0 0 / 35%);
+    color: var(--color-paper);
+  }
+
+  .approach-interlude::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+
+  .interlude-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: calc(1240px + var(--page-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .interlude-quote {
+    margin: 0;
+    max-width: 1080px;
+    font-family: var(--font-display);
+    font-size: clamp(2.05rem, 4.5vw, 4.35rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--color-paper);
+  }
+
+  .interlude-line {
+    display: block;
+    margin-bottom: -0.1em;
+    padding-bottom: 0.1em;
+    overflow: hidden;
+  }
+
+  .interlude-line > span {
+    display: block;
+  }
+
+  .interlude-line--accent {
+    color: var(--color-gold);
+    font-style: italic;
+  }
+
+  .interlude-line + .interlude-line--accent {
+    margin-top: 0.11em;
+    padding-top: 0.06em;
+  }
+
+  /* Closing — ambition and aligned coda */
+
+  .ambition {
+    padding-top: clamp(80px, 10vw, 140px);
+    padding-bottom: clamp(112px, 13vw, 200px);
+  }
+
+  .ambition-statement {
+    margin: 0;
+    max-width: 1080px;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    text-wrap: pretty;
+  }
+
+  .ambition-statement em {
+    font-style: italic;
+    color: var(--color-gold-muted);
+  }
+
+  .ambition-coda {
+    position: relative;
+    margin-top: clamp(48px, 6vw, 78px);
+  }
+
+  .ambition-axis {
+    --tick: clamp(12px, 1.3vw, 16px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0 0 var(--tick);
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    color: var(--color-ink-soft);
+  }
+
+  .ambition-axis li {
+    position: relative;
+  }
+
+  .ambition-axis li:nth-child(n + 2) {
+    padding-left: var(--col-pad);
+  }
+
+  .ambition-axis li::after {
+    content: '';
+    position: absolute;
+    bottom: calc(var(--tick) * -1);
+    left: 0;
+    width: 1px;
+    height: var(--tick);
+    background: var(--color-gold-muted);
+    opacity: 0.85;
+  }
+
+  .ambition-axis li:nth-child(n + 2)::after {
+    left: var(--col-pad);
+  }
+
+  .ambition-rule {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--color-gold-muted);
+    opacity: 0.85;
+    transform-origin: left center;
+  }
+
+  /* Responsive */
+
+  @media (min-width: 901px) {
+    .interlude-line--accent {
+      padding-left: clamp(0px, 5vw, 80px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .approach-body {
+      display: block;
+      margin-top: clamp(64px, 9vw, 96px);
+    }
+
+    .diagram {
+      position: static;
+      width: auto;
+      max-width: none;
+      margin-inline: 0;
+      margin-bottom: clamp(36px, 5vw, 48px);
+      padding: 0;
+      background: transparent;
+      border-bottom: 0;
+      box-shadow: none;
+    }
+
+    .diagram-row {
+      height: 48px;
+    }
+
+    .diagram-axis {
+      top: -24px;
+      bottom: -24px;
+    }
+
+    .approach-lead {
+      margin-bottom: clamp(28px, 4.4vw, 36px);
+      font-size: clamp(1.6rem, 5vw, 2rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .approach-copy p:not(.approach-lead) {
+      line-height: 1.76;
+    }
+
+    .approach-copy p:not(.approach-lead) + p {
+      position: relative;
+      margin-top: clamp(26px, 4vw, 34px);
+      padding-top: clamp(24px, 3.6vw, 30px);
+    }
+
+    .approach-copy p:not(.approach-lead) + p::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 1px;
+      background: var(--color-gold-muted);
+      opacity: 0.85;
+    }
+
+    .approach-interlude {
+      margin-top: clamp(72px, 9vw, 104px);
+      padding-block: clamp(88px, 16vw, 128px);
+    }
+
+    .ambition {
+      padding-top: clamp(72px, 9vw, 104px);
+      padding-bottom: clamp(104px, 12vw, 160px);
+    }
+  }
+
+  @media (max-width: 900px) and (min-height: 521px) {
+    .approach {
+      --dock: 92px;
+    }
+
+    .approach-body {
+      margin-top: calc(var(--dock) + clamp(4px, 2vw, 16px));
+    }
+
+    .diagram {
+      position: sticky;
+      top: var(--dock);
+      z-index: 3;
+      margin-inline: calc(var(--page-gutter) * -1);
+      padding: 0 var(--page-gutter) clamp(14px, 2.6vw, 20px);
+      background: var(--color-paper);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 22px 24px -24px rgb(17 17 15 / 30%);
+    }
+
+    .diagram::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 100%;
+      left: 0;
+      height: var(--dock);
+      background: var(--color-paper);
+    }
+
+    .diagram-row {
+      height: clamp(40px, 6.4vw, 48px);
+    }
+
+    .diagram-axis {
+      top: -10px;
+      bottom: calc(-1 * clamp(14px, 2.6vw, 20px));
+    }
+  }
+
+  @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+    .approach-body {
+      margin-top: clamp(64px, 9vw, 96px);
+    }
+
+    .diagram {
+      position: static;
+      margin-inline: 0;
+      padding: 0;
+      background: transparent;
+      border-bottom: 0;
+      box-shadow: none;
+    }
+
+    .diagram::before {
+      content: none;
+    }
+
+    .diagram-axis {
+      top: -24px;
+      bottom: -24px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .imperatives {
+      position: relative;
+      grid-template-columns: 1fr;
+      row-gap: 26px;
+      margin-top: clamp(32px, 6vw, 48px);
+      padding-left: 28px;
+    }
+
+    .imperatives::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--color-gold-muted) 12%,
+        var(--color-gold-muted) 88%,
+        transparent 100%
+      );
+      opacity: 0.65;
+    }
+
+    .imperative {
+      position: relative;
+      font-size: clamp(2rem, 8.4vw, 2.8rem);
+    }
+
+    .imperative + .imperative {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .imperative::before {
+      content: '';
+      position: absolute;
+      top: calc(0.51em - 4px);
+      left: -32px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-gold-muted);
+      box-shadow: 0 0 0 4px var(--color-paper);
+    }
+
+    .triptych-axis {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .approach-opening {
+      padding-top: clamp(76px, 16vw, 110px);
+    }
+
+    .ambition-axis {
+      display: flex;
+      justify-content: space-between;
+      column-gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .ambition-axis li {
+      white-space: nowrap;
+    }
+
+    .ambition-axis li:nth-child(n + 2) {
+      padding-left: 0;
+    }
+
+    .ambition-axis li:nth-child(n + 2)::after {
+      left: 0;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const approach = document.querySelector<HTMLElement>('.approach');
+
+  if (approach && !reduceMotion) {
+    const context = gsap.context(() => {
+      const openingTrigger = { trigger: '.approach-opening', start: 'top 76%', once: true };
+
+      gsap.from('.approach-title > span', {
+        yPercent: 112,
+        duration: 1.15,
+        ease: 'power3.out',
+        scrollTrigger: openingTrigger,
+      });
+
+      gsap.from('.imperative', {
+        opacity: 0,
+        y: 26,
+        duration: 1,
+        ease: 'power3.out',
+        stagger: 0.1,
+        delay: 0.12,
+        scrollTrigger: openingTrigger,
+      });
+
+      gsap.from('.triptych-axis-line', {
+        scaleX: 0,
+        duration: 1.1,
+        ease: 'power2.inOut',
+        delay: 0.3,
+        scrollTrigger: openingTrigger,
+      });
+
+      gsap.from('.triptych-axis-node', {
+        scale: 0,
+        opacity: 0,
+        duration: 0.55,
+        ease: 'power3.out',
+        stagger: 0.12,
+        delay: 0.55,
+        scrollTrigger: openingTrigger,
+      });
+
+      const diagramTrigger = { trigger: '.approach-body', start: 'top 74%', once: true };
+
+      gsap.from('.diagram-row', {
+        opacity: 0,
+        y: 14,
+        duration: 0.85,
+        ease: 'power3.out',
+        stagger: 0.08,
+        scrollTrigger: diagramTrigger,
+      });
+
+      gsap.from('.diagram-axis', {
+        scaleY: 0,
+        duration: 1.05,
+        ease: 'power2.inOut',
+        delay: 0.1,
+        scrollTrigger: diagramTrigger,
+      });
+
+      gsap.from('.approach-copy > *', {
+        opacity: 0,
+        y: 26,
+        duration: 0.95,
+        ease: 'power3.out',
+        stagger: 0.12,
+        scrollTrigger: { trigger: '.approach-copy', start: 'top 78%', once: true },
+      });
+
+      gsap.from('.interlude-line > span', {
+        yPercent: 112,
+        duration: 1.2,
+        ease: 'power3.out',
+        stagger: 0.11,
+        scrollTrigger: { trigger: '.approach-interlude', start: 'top 66%', once: true },
+      });
+
+      gsap.from('.ambition-statement', {
+        opacity: 0,
+        y: 28,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.ambition', start: 'top 78%', once: true },
+      });
+
+      const codaTrigger = { trigger: '.ambition-coda', start: 'top 88%', once: true };
+
+      gsap.from('.ambition-axis li', {
+        opacity: 0,
+        y: 14,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.09,
+        scrollTrigger: codaTrigger,
+      });
+
+      gsap.from('.ambition-rule', {
+        scaleX: 0,
+        duration: 1.1,
+        ease: 'power2.inOut',
+        delay: 0.15,
+        scrollTrigger: codaTrigger,
+      });
+    }, approach);
+
+    const media = gsap.matchMedia();
+
+    const buildAlignment = (start: string, end: string, lockLabels: boolean) => {
+      const rows = Array.from(approach.querySelectorAll<HTMLElement>('.diagram-row'));
+      const lags = [0.56, 0.8, 0.36];
+      const timeline = gsap.timeline({
+        defaults: { ease: 'power1.inOut' },
+        scrollTrigger: {
+          trigger: '.approach-body',
+          start,
+          end,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      rows.forEach((row, index) => {
+        const track = row.querySelector<HTMLElement>('.diagram-track');
+        const node = row.querySelector<HTMLElement>('.diagram-node');
+        const fill = row.querySelector<HTMLElement>('.diagram-fill');
+        const label = row.querySelector<HTMLElement>('.diagram-label');
+        const lag = lags[index] ?? 0.5;
+
+        if (!track || !node || !fill) return;
+
+        timeline.fromTo(node, { x: () => -track.clientWidth * lag }, { x: 0 }, 0);
+        timeline.fromTo(fill, { scaleX: 1 - lag }, { scaleX: 1 }, 0);
+
+        if (lockLabels && label) {
+          timeline.fromTo(label, { opacity: 0.62 }, { opacity: 1 }, 0);
+        }
+      });
+    };
+
+    media.add(
+      {
+        isReady: 'all',
+        isDesktop: 'not all and (max-width: 900px)',
+        isTall: '(min-height: 521px)',
+      },
+      (context) => {
+        const { isDesktop, isTall } = context.conditions as {
+          isDesktop: boolean;
+          isTall: boolean;
+        };
+
+        if (isDesktop) {
+          buildAlignment('top 68%', 'bottom 62%', false);
+        } else if (isTall) {
+          buildAlignment('top 92px', 'bottom 50%', true);
+        } else {
+          buildAlignment('top 85%', 'top 22%', true);
+        }
+      }
+    );
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        context.revert();
+        media.revert();
+      },
+      { once: true }
+    );
+  }
+</script>

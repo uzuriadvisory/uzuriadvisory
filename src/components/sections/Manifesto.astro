@@ -1,33 +1,101 @@
 <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
   <div class="manifesto-inner">
-    <div class="manifesto-opening">
-      <h2 id="manifesto-title">Nous croyons qu’une marque ne se résume pas à ce qu’elle montre.</h2>
+    <header class="intro">
+      <h2 class="intro-statement" id="manifesto-title">
+        <span class="line"><span>Nous croyons qu'une marque</span></span>
+        <span class="line"><span>ne se résume pas</span></span>
+        <span class="line line--accent"><span>à ce qu'elle montre.</span></span>
+      </h2>
 
-      <p>
-        Elle se construit aussi dans ce qu’elle inspire, dans ce qu’elle incarne et dans la
-        perception qu’elle laisse.
-      </p>
-    </div>
+      <div class="intro-continuation">
+        <span class="intro-rule" aria-hidden="true"></span>
+        <p>
+          Elle se construit aussi dans ce qu'elle inspire, dans ce qu'elle incarne et dans la
+          perception qu'elle laisse.
+        </p>
+      </div>
+    </header>
 
-    <div class="manifesto-statement">
-      <p class="statement-main">
-        Nous croyons que l’image n’est jamais anodine. Elle façonne les perceptions, influence les
-        décisions et construit la réputation.
-      </p>
+    <div class="plates">
+      <div class="plate-slot" style="--i: 0">
+        <article class="plate plate--paper">
+          <div class="plate-inner">
+            <figure class="plate-media">
+              <img
+                src="/images/manifesto-plate-01.jpg"
+                alt="Façade d'immeuble au crépuscule, une fenêtre éclairée dans la pénombre bleue"
+                width="1100"
+                height="1375"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
 
-      <p class="statement-emphasis">
-        Une entreprise doit être perçue à la hauteur de ce qu’elle ambitionne d’être.
-      </p>
-    </div>
+            <div class="plate-copy">
+              <span class="plate-rule" aria-hidden="true"></span>
+              <h3 class="plate-title">L'image façonne<br /><em>la perception.</em></h3>
+              <p class="plate-body">
+                Nous croyons que l'image n'est jamais anodine. Elle façonne les perceptions,
+                influence les décisions et construit la réputation.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
 
-    <div class="manifesto-ending">
-      <p>
-        Parce qu’une identité forte ne s’improvise pas. Elle se pense, se construit et s’incarne.
-      </p>
+      <div class="plate-slot" style="--i: 1">
+        <article class="plate plate--dark">
+          <div class="plate-inner">
+            <div class="plate-copy">
+              <span class="plate-rule" aria-hidden="true"></span>
+              <h3 class="plate-title">À la hauteur<br /><em>de l'ambition.</em></h3>
+              <p class="plate-body">
+                Une entreprise doit être perçue à la hauteur de ce qu'elle ambitionne d'être.
+              </p>
+            </div>
 
-      <div class="manifesto-signature">
-        <span>UZURI.</span>
-        <small>Refining Perception, Redefining Identity.</small>
+            <figure class="plate-media">
+              <img
+                src="/images/manifesto-plate-02.jpg"
+                alt="Grille de fenêtres sur la façade d'une tour au crépuscule, une pièce éclairée"
+                width="1200"
+                height="1300"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <div class="plate-slot" style="--i: 2">
+        <article class="plate plate--signature">
+          <div class="plate-inner">
+            <figure class="plate-media">
+              <img
+                src="/images/manifesto-signature.jpg"
+                alt="Silhouette d'une tour vitrée au crépuscule, quelques fenêtres éclairées"
+                width="2200"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <span class="plate-shade" aria-hidden="true"></span>
+
+            <div class="plate-copy">
+              <span class="plate-rule" aria-hidden="true"></span>
+              <p class="signature-mark">UZURI<span class="signature-dot">.</span></p>
+              <p class="signature-tag">Refining Perception, Redefining Identity.</p>
+              <ul class="signature-values">
+                <li>Exigence</li>
+                <li>Pertinence</li>
+                <li>Cohérence</li>
+                <li>Élégance</li>
+              </ul>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </div>
@@ -37,211 +105,568 @@
   .manifesto {
     position: relative;
     z-index: 2;
-    margin-top: 0;
-    padding: 300px var(--page-gutter) 86px;
-    color: #29251f;
-    background: linear-gradient(
-      to bottom,
-      transparent 0,
-      rgb(234 228 217 / 85%) 180px,
-      #eae4d9 300px
-    );
+    padding: calc(var(--hero-bleed) + var(--opening-gap)) var(--page-gutter)
+      clamp(56px, 6vw, 88px);
+    color: var(--color-ink);
   }
 
   .manifesto-inner {
     width: min(100%, 1240px);
-    margin: 0 auto;
+    margin-inline: auto;
   }
 
-  .manifesto-opening {
-    display: grid;
-    grid-template-columns: 1.05fr 0.65fr;
-    align-items: end;
-    gap: clamp(40px, 9vw, 130px);
-  }
+  /* Intro */
 
-  .manifesto-opening h2 {
-    max-width: 740px;
+  .intro-statement {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(3.4rem, 5.6vw, 6rem);
+    font-size: clamp(2.75rem, 5.6vw, 5.5rem);
     font-weight: 400;
-    line-height: 0.98;
+    line-height: 1;
     letter-spacing: -0.04em;
+    color: var(--color-ink);
   }
 
-  .manifesto-opening > p {
-    max-width: 390px;
-    margin: 0 0 8px;
-    color: #71695d;
-    font-size: 0.94rem;
-    line-height: 1.9;
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
   }
 
-  .manifesto-statement {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    align-items: center;
-    gap: clamp(40px, 8vw, 110px);
-    margin-top: clamp(55px, 7vw, 90px);
-    padding-top: 30px;
-    border-top: 1px solid rgb(113 105 93 / 26%);
+  .line > span {
+    display: block;
   }
 
-  .statement-main {
-    max-width: 470px;
+  .line--accent {
+    color: var(--color-gold-muted);
+    font-style: italic;
+  }
+
+  .intro-continuation {
+    margin-top: clamp(28px, 3.2vw, 46px);
+  }
+
+  .intro-rule {
+    display: block;
+    width: 58px;
+    height: 1px;
+    margin-bottom: clamp(18px, 1.8vw, 24px);
+    background: var(--color-gold-muted);
+    transform-origin: left center;
+  }
+
+  .intro-continuation p {
     margin: 0;
-    color: #71695d;
-    font-size: 0.94rem;
-    line-height: 1.9;
-  }
-
-  .statement-emphasis {
-    max-width: 700px;
-    margin: 0;
+    max-width: 46ch;
+    color: var(--color-ink-muted);
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.32rem, 1.85vw, 1.78rem);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
   }
 
-  .manifesto-ending {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 40px;
-    margin-top: 50px;
-    padding-top: 24px;
-    border-top: 1px solid rgb(113 105 93 / 26%);
+  /* Plates — physical stacked deck */
+
+  .plates {
+    display: block;
+    margin-top: clamp(64px, 8vw, 112px);
   }
 
-  .manifesto-ending > p {
-    max-width: 470px;
+  .plate-slot {
+    position: sticky;
+    top: calc(122px + var(--i) * 16px);
+  }
+
+  .plate-slot + .plate-slot {
+    margin-top: clamp(28px, 4vw, 52px);
+  }
+
+  .plate {
+    position: relative;
+    height: clamp(500px, 62vh, 620px);
+    padding: 10px;
+    border-radius: clamp(28px, 2.8vw, 38px);
+    transform-origin: center top;
+  }
+
+  .plate--paper {
+    background: linear-gradient(180deg, rgb(255 253 249 / 72%), rgb(255 252 246 / 30%));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 82%),
+      0 0 0 1px rgb(17 17 15 / 5%),
+      0 38px 74px -44px rgb(31 24 14 / 42%);
+  }
+
+  .plate--dark,
+  .plate--signature {
+    background: linear-gradient(155deg, #2c261f 0%, #18140f 46%, #0f0c09 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 248 236 / 10%),
+      0 0 0 1px rgb(17 17 15 / 8%),
+      0 42px 84px -46px rgb(12 9 5 / 66%);
+  }
+
+  .plate-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    height: 100%;
+    overflow: hidden;
+    border-radius: clamp(18px, 2.1vw, 28px);
+  }
+
+  .plate--paper .plate-inner {
+    background-color: #f6f1e7;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #fbf8f2 0%, #f2ecdf 100%);
+    background-size:
+      180px 180px,
+      cover;
+    background-repeat: repeat, no-repeat;
+    box-shadow: inset 0 0 0 1px rgb(17 17 15 / 5%);
+  }
+
+  .plate--dark .plate-inner {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    background-color: #14110d;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    box-shadow: inset 0 0 0 1px rgb(243 240 233 / 7%);
+  }
+
+  .plate-media {
+    position: relative;
+    height: 100%;
     margin: 0;
-    color: #71695d;
-    font-size: 0.88rem;
-    line-height: 1.8;
+    overflow: hidden;
   }
 
-  .manifesto-signature {
+  .plate-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .plate--paper .plate-media img {
+    object-position: 46% 50%;
+  }
+
+  .plate-copy {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    flex-shrink: 0;
+    justify-content: center;
+    padding: clamp(32px, 4.3vw, 62px);
   }
 
-  .manifesto-signature span {
-    color: #9a8058;
+  .plate-rule {
+    display: block;
+    width: 48px;
+    height: 1px;
+    margin-bottom: clamp(20px, 2vw, 28px);
+    background: var(--color-gold-muted);
+    transform-origin: left center;
+  }
+
+  .plate-title {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(3.3rem, 4.5vw, 4.8rem);
-    line-height: 0.85;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.35rem, 4.1vw, 4.4rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--color-ink);
+    text-wrap: balance;
   }
 
-  .manifesto-signature small {
-    color: #71695d;
-    font-family: var(--font-body);
-    font-size: 0.63rem;
-    letter-spacing: 0.05em;
+  .plate-title em {
+    color: var(--color-gold-muted);
+    font-style: italic;
   }
 
-  @media (max-width: 760px) {
-    .manifesto {
-      padding: 240px var(--page-gutter) 64px;
-      background: linear-gradient(
-        to bottom,
-        transparent 0,
-        rgb(234 228 217 / 88%) 150px,
-        #eae4d9 240px
-      );
+  .plate-body {
+    margin: clamp(22px, 2.6vw, 34px) 0 0;
+    max-width: 33ch;
+    color: var(--color-ink-muted);
+    font-size: clamp(0.95rem, 1.04vw, 1.04rem);
+    line-height: 1.82;
+    text-wrap: pretty;
+  }
+
+  /* Dark plate */
+
+  .plate--dark .plate-copy {
+    order: 1;
+    background: radial-gradient(
+      ellipse 72% 82% at 20% 44%,
+      rgb(182 154 100 / 8%) 0%,
+      transparent 62%
+    );
+  }
+
+  .plate--dark .plate-media {
+    order: 2;
+    margin-left: -1px;
+  }
+
+  .plate--dark .plate-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #14110d 0%,
+      rgb(20 17 13 / 86%) 8%,
+      rgb(20 17 13 / 38%) 24%,
+      rgb(20 17 13 / 8%) 42%,
+      transparent 58%
+    );
+  }
+
+  .plate--dark .plate-rule {
+    background: var(--color-gold);
+  }
+
+  .plate--dark .plate-title {
+    color: var(--color-paper);
+  }
+
+  .plate--dark .plate-title em {
+    color: var(--color-gold);
+  }
+
+  .plate--dark .plate-body {
+    color: rgb(243 240 233 / 64%);
+  }
+
+  /* Signature plate */
+
+  .plate--signature .plate-inner {
+    display: block;
+    background: #110e0b;
+  }
+
+  .plate--signature .plate-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .plate-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(11 9 7 / 84%) 0%,
+        rgb(11 9 7 / 48%) 32%,
+        rgb(11 9 7 / 10%) 62%,
+        transparent 80%
+      ),
+      linear-gradient(180deg, rgb(11 9 7 / 20%) 0%, transparent 28%),
+      linear-gradient(0deg, rgb(11 9 7 / 92%) 0%, rgb(11 9 7 / 38%) 46%, transparent 80%);
+  }
+
+  .plate--signature .plate-copy {
+    justify-content: flex-end;
+    height: 100%;
+    padding: clamp(30px, 4.4vw, 64px);
+  }
+
+  .plate--signature .plate-rule {
+    background: var(--color-gold);
+  }
+
+  .signature-mark {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.6rem, 8.8vw, 8.75rem);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    color: var(--color-paper);
+  }
+
+  .signature-dot {
+    color: var(--color-gold);
+  }
+
+  .signature-tag {
+    margin: clamp(14px, 1.5vw, 20px) 0 0;
+    color: rgb(243 240 233 / 76%);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .signature-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    width: fit-content;
+    max-width: 100%;
+    margin: clamp(20px, 2.3vw, 30px) 0 0;
+    padding: clamp(12px, 1.2vw, 16px) 0 0;
+    border-top: 1px solid rgb(243 240 233 / 16%);
+    list-style: none;
+    color: rgb(243 240 233 / 64%);
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  .signature-values li {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .signature-values li + li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    opacity: 0.85;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 1024px) {
+    .intro-statement {
+      font-size: clamp(1.78rem, 8.3vw, 3.75rem);
     }
 
-    .manifesto-opening {
+    .intro-continuation p {
+      font-size: clamp(1.24rem, 2.6vw, 1.6rem);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .plate-slot {
+      top: calc(92px + var(--i) * 10px);
+    }
+
+    .plate {
+      height: auto;
+      padding: 8px;
+      border-radius: 28px;
+    }
+
+    .plate-inner,
+    .plate--dark .plate-inner {
       grid-template-columns: 1fr;
-      gap: 20px;
+      border-radius: 20px;
     }
 
-    .manifesto-opening h2 {
-      font-size: clamp(3.1rem, 11vw, 4.5rem);
+    .plate-media {
+      width: 100%;
+      height: clamp(220px, 44vw, 360px);
     }
 
-    .manifesto-opening > p {
-      max-width: 440px;
-      font-size: 0.87rem;
+    .plate--dark .plate-media {
+      order: 1;
+      margin-left: 0;
     }
 
-    .manifesto-statement {
-      grid-template-columns: 1fr;
-      gap: 24px;
-      margin-top: 40px;
-      padding-top: 24px;
+    .plate--dark .plate-copy {
+      order: 2;
     }
 
-    .statement-emphasis {
-      font-size: clamp(2.4rem, 9vw, 3.5rem);
+    .plate--dark .plate-media::after {
+      background: linear-gradient(0deg, #14110d 0%, rgb(20 17 13 / 42%) 8%, transparent 24%);
     }
 
-    .manifesto-ending {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 26px;
-      margin-top: 34px;
+    .plate-copy,
+    .plate--dark .plate-copy {
+      justify-content: flex-start;
+      padding: 26px 22px 30px;
     }
 
-    .manifesto-signature {
-      align-items: flex-start;
+    .plate-title {
+      font-size: clamp(2rem, 7.6vw, 2.9rem);
+    }
+
+    .plate-body {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .plate--signature .plate-media {
+      position: absolute;
+      height: 100%;
+    }
+
+    .plate--signature .plate-shade {
+      background:
+        linear-gradient(
+          180deg,
+          rgb(11 9 7 / 22%) 0%,
+          rgb(11 9 7 / 30%) 34%,
+          rgb(11 9 7 / 84%) 78%,
+          rgb(11 9 7 / 94%) 100%
+        ),
+        linear-gradient(90deg, rgb(11 9 7 / 44%) 0%, transparent 70%);
+    }
+
+    .plate--signature .plate-copy {
+      min-height: 500px;
+      padding: 28px 22px 30px;
+    }
+
+    .signature-values {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 8px 22px;
+      margin-top: 20px;
+      padding-top: 12px;
+    }
+
+    .signature-values li {
+      gap: 12px;
+    }
+
+    .signature-values li::before,
+    .signature-values li + li::before {
+      content: '';
+      display: block;
+      flex: 0 0 auto;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      opacity: 0.85;
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .manifesto-opening,
-    .manifesto-statement,
-    .manifesto-ending {
-      opacity: 0;
-      transform: translateY(18px);
-      transition:
-        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .manifesto.is-visible .manifesto-opening,
-    .manifesto.is-visible .manifesto-statement,
-    .manifesto.is-visible .manifesto-ending {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .manifesto.is-visible .manifesto-statement {
-      transition-delay: 120ms;
-    }
-
-    .manifesto.is-visible .manifesto-ending {
-      transition-delay: 220ms;
+  @media (max-width: 900px) and (max-height: 720px) {
+    .plate-slot {
+      position: relative;
+      top: auto;
     }
   }
 </style>
 
 <script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const manifesto = document.querySelector('.manifesto');
 
-  if (manifesto) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (manifesto && !reduceMotion) {
+    const context = gsap.context(() => {
+      const introTrigger = { trigger: '.intro', start: 'top 78%', once: true };
 
-    if (reduceMotion) {
-      manifesto.classList.add('is-visible');
-    } else {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            manifesto.classList.add('is-visible');
-            observer.disconnect();
+      gsap.from('.intro-statement .line > span', {
+        yPercent: 112,
+        duration: 1.15,
+        ease: 'power3.out',
+        stagger: 0.12,
+        scrollTrigger: introTrigger,
+      });
+
+      gsap.from('.intro-rule', {
+        scaleX: 0,
+        duration: 0.9,
+        ease: 'power2.out',
+        transformOrigin: 'left center',
+        delay: 0.25,
+        scrollTrigger: introTrigger,
+      });
+
+      gsap.from('.intro-continuation p', {
+        opacity: 0,
+        y: 20,
+        duration: 0.9,
+        ease: 'power3.out',
+        delay: 0.35,
+        scrollTrigger: introTrigger,
+      });
+
+      const slots = Array.from(manifesto.querySelectorAll<HTMLElement>('.plate-slot'));
+
+      slots.forEach((slot, index) => {
+        const plate = slot.querySelector<HTMLElement>('.plate');
+        const next = slots[index + 1];
+        const img = slot.querySelector<HTMLElement>('.plate-media img');
+        const rule = slot.querySelector<HTMLElement>('.plate-rule');
+
+        if (plate && next) {
+          gsap.to(plate, {
+            scale: 0.94,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: next,
+              start: 'top bottom',
+              end: () => `top ${122 + (index + 1) * 16}px`,
+              scrub: true,
+            },
+          });
+        }
+
+        const revealTrigger = { trigger: rule ?? slot, start: 'top 92%', once: true };
+
+        gsap.from(rule, {
+          scaleX: 0,
+          duration: 0.85,
+          ease: 'power2.out',
+          transformOrigin: 'left center',
+          scrollTrigger: revealTrigger,
+        });
+
+        gsap.from(slot.querySelector('.plate-title, .signature-mark'), {
+          opacity: 0,
+          y: 30,
+          duration: 1.05,
+          ease: 'power3.out',
+          delay: 0.08,
+          scrollTrigger: revealTrigger,
+        });
+
+        gsap.from(
+          slot.querySelectorAll('.plate-body, .signature-tag, .signature-values'),
+          {
+            opacity: 0,
+            y: 18,
+            duration: 0.9,
+            ease: 'power3.out',
+            stagger: 0.08,
+            delay: 0.2,
+            scrollTrigger: revealTrigger,
           }
-        },
-        { threshold: 0.12 }
-      );
+        );
 
-      observer.observe(manifesto);
-    }
+        if (img) {
+          gsap.fromTo(
+            img,
+            { yPercent: -3, scale: 1.1 },
+            {
+              yPercent: 3,
+              scale: 1.1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: slot,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        }
+      });
+    }, manifesto);
+
+    window.addEventListener('pagehide', () => context.revert(), { once: true });
   }
 </script>
